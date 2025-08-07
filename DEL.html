@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gestion des utilisateurs</title>
+    <style>
+      body {
+        font-family: Arial;
+        padding: 20px;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        margin: 10px 0;
+      }
+      button {
+        margin-left: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Utilisateurs enregistrés</h2>
+    <ul id="userList"></ul>
+
+    <h3>Ajouter un utilisateur</h3>
+    <input type="text" id="usernameInput" placeholder="Nom d'utilisateur" />
+    <button onclick="addUser()">Ajouter</button>
+
+    <script>
+      // Récupérer les utilisateurs depuis le localStorage
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+
+      function saveUsers() {
+        localStorage.setItem("users", JSON.stringify(users));
+      }
+
+      function renderUsers() {
+        const userList = document.getElementById("userList");
+        userList.innerHTML = "";
+        users.forEach((user, index) => {
+          const li = document.createElement("li");
+          li.textContent = user;
+          const delBtn = document.createElement("button");
+          delBtn.textContent = "Supprimer";
+          delBtn.onclick = () => {
+            users.splice(index, 1);
+            saveUsers();
+            renderUsers();
+          };
+          li.appendChild(delBtn);
+          userList.appendChild(li);
+        });
+      }
+
+      function addUser() {
+        const input = document.getElementById("usernameInput");
+        const name = input.value.trim();
+        if (name) {
+          users.push(name);
+          saveUsers();
+          renderUsers();
+          input.value = "";
+        }
+      }
+
+      renderUsers();
+    </script>
+  </body>
+</html>

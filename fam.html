@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pharmatrix - Inscription</title>
+    <link rel="stylesheet" href="./assets/css/fam.css" />
+    <link
+      rel="stylesheet"
+      href="./assets/fontawesome-free-6.0.0-beta3-web/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="papa1">
+      <div class="papa2">
+        <h2 class="papa3">
+          <img src="./assets/image/logo.png" alt="#" class="papa4" />
+        </h2>
+        <h3 class="papa5"><u>Inscription</u></h3>
+        <form method="#" action="#" id="formulaire">
+        <div class="papa6">
+          <div class="papa7">
+            <i class="fas fa-user papa9"></i>
+            <input type="text" placeholder="PRENOM" id="pre" class="papa8" />
+          </div>
+          <div class="papa7">
+            <i class="fas fa-user papa9"></i>
+            <input type="text" placeholder="NOM" id="nom" class="papa8" />
+          </div>
+        </div>
+
+        <div class="papa10">
+          <i class="fas fa-envelope papa9"></i>
+          <input type="email" placeholder="ADDRESS EMAIL" id="mail" class="papa8" />
+        </div>
+        
+        <div class="papa6">
+          <div class="papa7">
+            <i class="fas fa-phone papa9"></i>
+            <input type="tel" placeholder="Tel" class="papa8" />
+          </div>
+          <div class="papa7">
+            <i class="fas fa-map-marker-alt papa9"></i>
+            <input type="text" placeholder="Votre localisation" class="papa8" />
+          </div>
+        </div>
+
+        <div class="papa10">
+          <i class="fas fa-lock papa9"></i>
+          <input type="password" placeholder="MOT DE PASSE" id="password" class="papa8" />
+        </div>
+
+        <button type="submit" onclick="validation()" class="papa11" id="">S'inscrire</button>
+      </form>
+        <p class="papa12">
+          Vous avez déjà un compte? <a href="connexion.html"><u>Connexion</u></a>
+        </p>
+        <p class="indication">
+          Retrouvez nous sur
+        </p>
+
+        <div class="papa13">
+          <i class="fab fa-google"></i>
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-instagram"></i>
+        </div>
+      </div>
+
+      <div class="papa14">
+        <div id="users">
+
+        </div>
+        <!-- <img src="./assets/image/pha.jpg" alt="#" class="papa15" /> -->
+      </div>
+    </div>
+    <script src="fam.js"></script>
+    <script src="dbfam.js"></script>
+
+  </body>
+</html>
